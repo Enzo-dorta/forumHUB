@@ -1,0 +1,37 @@
+﻿CREATE TABLE usuarios (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(120) NOT NULL,
+    login VARCHAR(60) NOT NULL UNIQUE,
+    senha VARCHAR(255) NOT NULL,
+    perfil VARCHAR(30) NOT NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE cursos (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(150) NOT NULL UNIQUE,
+    categoria VARCHAR(30) NOT NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE topicos (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(150) NOT NULL,
+    mensagem TEXT NOT NULL,
+    status VARCHAR(30) NOT NULL DEFAULT 'ABERTO',
+    autor_id BIGINT NOT NULL,
+    curso_id BIGINT NOT NULL,
+    data_criacao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    data_atualizacao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_topicos_autor FOREIGN KEY (autor_id) REFERENCES usuarios(id),
+    CONSTRAINT fk_topicos_curso FOREIGN KEY (curso_id) REFERENCES cursos(id)
+) ENGINE=InnoDB;
+
+CREATE TABLE respostas (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    mensagem TEXT NOT NULL,
+    status VARCHAR(30) NOT NULL,
+    autor_id BIGINT NOT NULL,
+    topico_id BIGINT NOT NULL,
+    data_criacao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_respostas_autor FOREIGN KEY (autor_id) REFERENCES usuarios(id),
+    CONSTRAINT fk_respostas_topico FOREIGN KEY (topico_id) REFERENCES topicos(id)
+) ENGINE=InnoDB;
